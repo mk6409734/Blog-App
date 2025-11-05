@@ -4,9 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { prisma } from "@/lib/prisma";
-
+import { currentUser } from "@clerk/nextjs/server";
+import LoginRequiredToast from "./LoginRequiredToast";
 
 export const TopArticles = async () => {
+  const user = await currentUser();
+
+  if (!user) {
+    return <LoginRequiredToast />;
+  }
   const articles = await prisma.article.findMany({
     orderBy: {
       createdAt: "desc",
