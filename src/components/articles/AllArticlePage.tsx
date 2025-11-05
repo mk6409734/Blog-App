@@ -24,11 +24,8 @@ const AllArticlePage: React.FC<AllArticlePageProps> = ({ articles }) => {
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => (
-        <Link href={`/articles/${article.id}`}>
-          <Card
-            key={article.id}
-            className="group relative overflow-hidden translate-all hover:shadow-lg"
-          >
+        <Link key={article.id} href={`/articles/${article.id}`}>
+          <Card className="group relative overflow-hidden translate-all hover:shadow-lg">
             <div className="p-6">
               <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl">
                 <Image
