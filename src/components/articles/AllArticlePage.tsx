@@ -38,8 +38,8 @@ const AllArticlePage: React.FC<AllArticlePageProps> = ({ articles }) => {
 
               {/* Article content  */}
 
-              <h3 className="text-xl font-semibold">{article.category}</h3>
-              <p className="mt-2 lg:text-5xl">{article.title}</p>
+              <h3 className="text-lg font-semibold">{article.category}</h3>
+              <p className="mt-2 lg:text-2xl">{article.title}</p>
 
               <div className="mt-6 flex items-center justify-between">
                 <div className="flex items-center gap-3">

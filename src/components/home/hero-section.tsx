@@ -1,8 +1,9 @@
-'use client'
+"use client";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import Image from "next/image";
 import { animate, motion } from "motion/react";
+import Link from "next/link";
 export const HeroSection = () => {
   return (
     <section className="relative min-h-[600px] w-full overflow-hidden bg-linear-to-br from-purple-600  via-indigo-950 to-indigo-950">
@@ -27,9 +28,11 @@ export const HeroSection = () => {
           </p>
 
           <div className="flex flex-col items-center  gap-4 sm:flex-row md:justify-start">
-            <Button className="rounded-full bg-black text-white">
-              Start Reading
-            </Button>
+            <Link href={"/articles"}>
+              <Button className="rounded-full bg-black text-white">
+                Start Reading
+              </Button>
+            </Link>
             <Button className="rounded-full bg-white text-black hover:bg-gray-100">
               Explore Topics
             </Button>

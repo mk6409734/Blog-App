@@ -26,7 +26,7 @@ export const Navbar = () => {
           {/* left section */}
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center space-x-2">
-              <span className="font-bold text-xl md:text-2xl bg-linear-to-r from-purple-600 to bg-indigo-700 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
+              <span className="font-bold text-xl pr-2 md:p-0 md:text-2xl bg-linear-to-r from-purple-600 to bg-indigo-700 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                 <span>M</span>
                 <span>Code</span>
               </span>
@@ -63,7 +63,9 @@ export const Navbar = () => {
           {/* right section  */}
           <div className="flex items-center gap-4">
             <SearchInput />
-            <ToggleMode />
+            <div className="hidden md:block">
+              <ToggleMode />
+            </div>
 
             {/* User Action  */}
             <SignedIn>
@@ -82,22 +84,23 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button  */}
-
-          <Button
-            variant={"outline"}
-            size={"icon"}
-            onClick={() => setIsMobileMenuOpen(!ismobileMenuOpen)}
-            className="md:hidden text-muted-foreground hover:text-foreground"
-          >
-            {ismobileMenuOpen ? <IoClose /> : <AiOutlineMenu />}
-          </Button>
+          <div className="pl-2">
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              onClick={() => setIsMobileMenuOpen(!ismobileMenuOpen)}
+              className="md:hidden text-muted-foreground hover:text-foreground"
+            >
+              {ismobileMenuOpen ? <IoClose /> : <AiOutlineMenu />}
+            </Button>
+          </div>
         </div>
       </div>
       {/* Mobile Menu */}
       {ismobileMenuOpen && (
         <div className="md:hidden py-4 space-y-4 border-t">
           {/* Search Bar (Mobile) */}
-          <div className="px-4">
+          <div className="px-4 flex  justify-center gap-5">
             <form action={searchAction} className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -107,6 +110,7 @@ export const Navbar = () => {
                 className="pl-10 w-full focus-visible:ring-1"
               />
             </form>
+            <ToggleMode />
           </div>
 
           {/* Mobile Navigation Links */}

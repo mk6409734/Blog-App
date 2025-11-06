@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,13 +30,15 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle>Recent Articles</CardTitle>
-          <Button
-            className="text-muted-foreground"
-            size={"sm"}
-            variant={"ghost"}
-          >
-            View All <FaArrowRightLong />
-          </Button>
+          <Link href={"/articles"}>
+            <Button
+              className="text-muted-foreground"
+              size={"sm"}
+              variant={"ghost"}
+            >
+              View All <FaArrowRightLong />
+            </Button>
+          </Link>
         </div>
       </CardHeader>
       {!articles.length ? (
@@ -59,7 +61,7 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
                   <TableCell>{article.title}</TableCell>
                   <TableCell>
                     <Badge
-                      variant={"secondary"}  
+                      variant={"secondary"}
                       className="bg-green-100 text-green-600"
                     >
                       Published
@@ -74,7 +76,7 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
                           <Edit2 />
                         </Button>
                       </Link>
-                      <DeleteButton articleId = {article.id}/>
+                      <DeleteButton articleId={article.id} />
                     </div>
                   </TableCell>
                 </TableRow>
@@ -89,18 +91,25 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
 export default RecentArticles;
 
 type DeleteButtonProps = {
-  articleId: string
-}
+  articleId: string;
+};
 
-const DeleteButton:React.FC<DeleteButtonProps> = ({articleId}) => {
+const DeleteButton: React.FC<DeleteButtonProps> = ({ articleId }) => {
   const [ispending, startTransition] = useTransition();
   return (
-    <form action={() => {
-      startTransition(async () => {
-        await DeleteArticle(articleId)
-      })
-    }}>
-      <Button variant={"outline"} disabled={ispending} size={"sm"} type="submit">
+    <form
+      action={() => {
+        startTransition(async () => {
+          await DeleteArticle(articleId);
+        });
+      }}
+    >
+      <Button
+        variant={"outline"}
+        disabled={ispending}
+        size={"sm"}
+        type="submit"
+      >
         {ispending ? <Spinner /> : <MdDelete />}
       </Button>
     </form>
