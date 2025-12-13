@@ -1,18 +1,8 @@
 import { cn } from "@/lib/utils";
-import { Card } from "../ui/card";
-import Link from "next/link";
-import Image from "next/image";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { prisma } from "@/lib/prisma";
-import { currentUser } from "@clerk/nextjs/server";
-import LoginRequiredToast from "./LoginRequiredToast";
+import TopArticleCard from "./TopArticleCard";
 
 export const TopArticles = async () => {
-  const user = await currentUser();
-
-  if (!user) {
-    return <LoginRequiredToast />;
-  }
   const articles = await prisma.article.findMany({
     orderBy: {
       createdAt: "desc",
@@ -31,45 +21,18 @@ export const TopArticles = async () => {
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {articles.slice(0, 3).map((article) => (
-        <Card
+        <TopArticleCard
           key={article.id}
-          className={cn(
-            "group relative overflow-hidden transition-all hover:scale-[1.02]",
-            "border border-gray-200/50 dark:border-white/10",
-            "bg-white/50 dark:bg-gray-900/50 backdrop-blur-lg"
-          )}
-        >
-          <div className="p-6">
-            <Link href={`/articles/${article.id}`}>
-              <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl">
-                <Image
-                  src={article.featuredImage}
-                  alt="article"
-                  fill={true}
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={article.author.imageUrl as string} />
-                  <AvatarFallback>CN</AvatarFallback>
-                </Avatar>
-                <span>{article.author.name}</span>
-              </div>
-              <h3 className="mt-4 text-xl font-semibold text-gray-900 dark:text-white ">
-                {article.title}
-              </h3>
-              <p className="mt-2 text-gray-600 dark:text-gray-300">
-                {article.category}
-              </p>
-
-              <div className="mt-6 flex items-center justify-between text-sm text-gray-400">
-                <span>{article.createdAt.toDateString()}</span>
-                <span>{12} min to read</span>
-              </div>
-            </Link>
-          </div>
-        </Card>
+          id={article.id}
+          title={article.title}
+          featuredImage={article.featuredImage}
+          category={article.category}
+          author={{
+            name: article.author.name,
+            imageUrl: article.author.imageUrl,
+          }}
+          createdAt={article.createdAt.toISOString()}
+        />
       ))}
     </div>
   );
